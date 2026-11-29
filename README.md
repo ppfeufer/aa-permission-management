@@ -35,6 +35,8 @@ ______________________________________________________________________
     - [Step 3: Build Auth and Restart Your Containers](#step-3-build-auth-and-restart-your-containers)
     - [Step 4: Finalize the Installation](#step-4-finalize-the-installation)
 - [Changelog](#changelog)
+  - [1.2.1 - 2026-10-06](#121---2026-10-06)
+    - [Changed](#changed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -158,9 +160,19 @@ auth collectstatic
 auth migrate
 ```
 
+<!-- changelog:generated:start -->
+
 ## Changelog<a name="changelog"></a>
 
-See [CHANGELOG.md]
+### [1.2.1](https://github.com/ppfeufer/aa-permission-management/compare/v1.2.0...v1.2.1) - 2026-10-06<a name="121---2026-10-06"></a>
+
+#### Changed<a name="changed"></a>
+
+- Translations updated
+
+See the [full changelog](https://github.com/ppfeufer/aa-permission-management/blob/master/CHANGELOG.md).
+
+<!-- changelog:generated:end -->
 
 ## Translation Status<a name="translation-status"></a>
 
@@ -178,6 +190,5 @@ Please make sure to read the [Contribution Guidelines].\
 
 <!-- Links -->
 
-[changelog.md]: https://github.com/ppfeufer/aa-permission-management/blob/master/CHANGELOG.md "CHANGELOG.md"
 [contribution guidelines]: https://github.com/ppfeufer/aa-permission-management/blob/master/CONTRIBUTING.md "Contribution Guidelines"
 [weblate engage]: https://weblate.ppfeufer.de/engage/alliance-auth-apps/
