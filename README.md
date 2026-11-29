@@ -23,6 +23,7 @@ ______________________________________________________________________
 <!-- mdformat-toc start --slug=github --maxlevel=6 --minlevel=2 -->
 
 - [Overview](#overview)
+- [Requirements](#requirements)
 - [Installation](#installation)
   - [Bare Metal Installation](#bare-metal-installation)
     - [Step 1: Install the Module](#step-1-install-the-module)
@@ -59,6 +60,23 @@ permissions for large groups and states in the Alliance Auth frontend.
 > administrative task. \
 > Please ensure to only grant access to this module to trusted users!
 
+<!-- requirements:generated:start -->
+
+## Requirements<a name="requirements"></a>
+
+> [!NOTE]
+>
+> All requirements except Python are installed or updated automatically if needed.
+>
+> If the required Alliance Auth version is higher than your installed version, update Alliance Auth manually first to prevent issues.
+
+| Requirement                                             | Version constraint |
+| ------------------------------------------------------- | ------------------ |
+| Python                                                  | `>=3.11,<3.15`     |
+| [Alliance Auth](https://pypi.org/project/allianceauth/) | `>=5.2,<6`         |
+
+<!-- requirements:generated:end -->
+
 ## Installation<a name="installation"></a>
 
 To install the AA Permission Management module, follow these steps:
@@ -68,7 +86,7 @@ To install the AA Permission Management module, follow these steps:
 #### Step 1: Install the Module<a name="step-1-install-the-module"></a>
 
 Make sure you're in the virtual environment (venv) of your Alliance Auth
-installation Then install the latest release directly from PyPi.
+installation. Then install the latest release directly from PyPi.
 
 ```shell
 pip install aa-permission-management==1.2.1
