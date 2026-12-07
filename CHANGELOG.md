@@ -43,6 +43,16 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [1.3.0] - 2026-12-07
+
+### Changed
+
+- Translations updated
+
+### Removed
+
+- Support for Python 3.11
+
 ## [1.2.1] - 2026-10-06
 
 ### Changed
@@ -129,6 +139,7 @@ Initial Release
 [1.1.0]: https://github.com/ppfeufer/aa-permission-management/compare/v1.0.0...v1.1.0 "v1.1.0"
 [1.2.0]: https://github.com/ppfeufer/aa-permission-management/compare/v1.1.0...v1.2.0 "v1.2.0"
 [1.2.1]: https://github.com/ppfeufer/aa-permission-management/compare/v1.2.0...v1.2.1 "v1.2.1"
-[in development]: https://github.com/ppfeufer/aa-permission-management/compare/v1.2.1...HEAD "In Development"
+[1.3.0]: https://github.com/ppfeufer/aa-permission-management/compare/v1.2.1...v1.3.0 "v1.3.0"
+[in development]: https://github.com/ppfeufer/aa-permission-management/compare/v1.3.0...HEAD "In Development"
 [keep a changelog]: http://keepachangelog.com/ "Keep a Changelog"
 [semantic versioning]: http://semver.org/ "Semantic Versioning"

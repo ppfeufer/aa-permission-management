@@ -35,8 +35,9 @@ ______________________________________________________________________
     - [Step 3: Build Auth and Restart Your Containers](#step-3-build-auth-and-restart-your-containers)
     - [Step 4: Finalize the Installation](#step-4-finalize-the-installation)
 - [Changelog](#changelog)
-  - [1.2.1 - 2026-10-06](#121---2026-10-06)
+  - [1.3.0 - 2026-12-07](#130---2026-12-07)
     - [Changed](#changed)
+    - [Removed](#removed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -74,7 +75,7 @@ permissions for large groups and states in the Alliance Auth frontend.
 
 | Requirement                                             | Version constraint |
 | ------------------------------------------------------- | ------------------ |
-| Python                                                  | `>=3.11,<3.15`     |
+| Python                                                  | `>=3.12,<3.15`     |
 | [Alliance Auth](https://pypi.org/project/allianceauth/) | `>=5.2,<6`         |
 
 <!-- requirements:generated:end -->
@@ -91,7 +92,7 @@ Make sure you're in the virtual environment (venv) of your Alliance Auth
 installation. Then install the latest release directly from PyPi.
 
 ```shell
-pip install aa-permission-management==1.2.1
+pip install aa-permission-management==1.3.0
 ```
 
 #### Step 2: Configure Alliance Auth<a name="step-2-configure-alliance-auth"></a>
@@ -124,7 +125,7 @@ sudo systemctl restart supervisor
 Add the app to your `conf/requirements.txt`:
 
 ```
-aa-permission-management==1.2.1
+aa-permission-management==1.3.0
 ```
 
 #### Step 2: Configure Alliance Auth<a name="step-2-configure-alliance-auth-1"></a>
@@ -164,11 +165,15 @@ auth migrate
 
 ## Changelog<a name="changelog"></a>
 
-### [1.2.1](https://github.com/ppfeufer/aa-permission-management/compare/v1.2.0...v1.2.1) - 2026-10-06<a name="121---2026-10-06"></a>
+### [1.3.0](https://github.com/ppfeufer/aa-permission-management/compare/v1.2.1...v1.3.0) - 2026-12-07<a name="130---2026-12-07"></a>
 
 #### Changed<a name="changed"></a>
 
 - Translations updated
+
+#### Removed<a name="removed"></a>
+
+- Support for Python 3.11
 
 See the [full changelog](https://github.com/ppfeufer/aa-permission-management/blob/master/CHANGELOG.md).
 
