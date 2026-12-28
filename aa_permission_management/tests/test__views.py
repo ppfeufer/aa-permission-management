@@ -13,9 +13,11 @@ from django.urls import reverse
 
 # Alliance Auth
 from allianceauth.groupmanagement.models import AuthGroup
+from allianceauth.tests.auth_utils import AuthUtils
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Permission Management
-from aa_permission_management.tests import BaseTestCase
+from aa_permission_management.tests import random_id
 from aa_permission_management.views import (
     GroupsTableView,
     StatesTableView,
@@ -23,10 +25,55 @@ from aa_permission_management.views import (
 )
 
 
-class TestViewDashboard(BaseTestCase):
+class TestViewDashboard(NoSocketsTestCase):
     """
     Tests for the dashboard view.
     """
+
+    def setUp(self) -> None:
+        """
+        Set up test users with and without the required permissions.
+
+        :return:
+        """
+
+        super().setUp()
+
+        self.user_with_permission = AuthUtils.create_member(username="Jean-Luc_Picard")
+
+        AuthUtils.add_main_character_2(
+            user=self.user_with_permission,
+            name="Jean-Luc Picard",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
+            alliance_id=3001,
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
+        )
+        self.user_with_permission = AuthUtils.add_permissions_to_user(
+            perms=[
+                AuthUtils.get_permission_by_name(
+                    perm="aa_permission_management.access_permission_management"
+                )
+            ],
+            user=self.user_with_permission,
+        )
+        self.user_without_permission = AuthUtils.create_member(
+            username="Wesley_Crusher"
+        )
+        AuthUtils.add_main_character_2(
+            user=self.user_without_permission,
+            name="Wesley Crusher",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
+            alliance_id=3001,
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
+        )
 
     def test_allows_access_to_authorized_user(self):
         """
@@ -61,10 +108,41 @@ class TestViewDashboard(BaseTestCase):
         self.assertEqual(response.status_code, HTTPStatus.FOUND)
 
 
-class TestGroupsTableView(BaseTestCase):
+class TestGroupsTableView(NoSocketsTestCase):
     """
     Tests for the GroupsTableView view.
     """
+
+    def setUp(self) -> None:
+        """
+        Set up test users with and without the required permissions.
+
+        :return:
+        """
+
+        super().setUp()
+
+        self.user_with_permission = AuthUtils.create_member(username="Jean-Luc_Picard")
+
+        AuthUtils.add_main_character_2(
+            user=self.user_with_permission,
+            name="Jean-Luc Picard",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
+            alliance_id=3001,
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
+        )
+        self.user_with_permission = AuthUtils.add_permissions_to_user(
+            perms=[
+                AuthUtils.get_permission_by_name(
+                    perm="aa_permission_management.access_permission_management"
+                )
+            ],
+            user=self.user_with_permission,
+        )
 
     def test_returns_queryset_with_related_group(self):
         """
@@ -104,10 +182,41 @@ class TestGroupsTableView(BaseTestCase):
         self.assertEqual(queryset.count(), 0)
 
 
-class TestStatesTableView(BaseTestCase):
+class TestStatesTableView(NoSocketsTestCase):
     """
     Tests for the StatesTableView view.
     """
+
+    def setUp(self) -> None:
+        """
+        Set up test users with and without the required permissions.
+
+        :return:
+        """
+
+        super().setUp()
+
+        self.user_with_permission = AuthUtils.create_member(username="Jean-Luc_Picard")
+
+        AuthUtils.add_main_character_2(
+            user=self.user_with_permission,
+            name="Jean-Luc Picard",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
+            alliance_id=3001,
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
+        )
+        self.user_with_permission = AuthUtils.add_permissions_to_user(
+            perms=[
+                AuthUtils.get_permission_by_name(
+                    perm="aa_permission_management.access_permission_management"
+                )
+            ],
+            user=self.user_with_permission,
+        )
 
     def test_returns_queryset_with_user_count_annotation(self):
         """
@@ -128,10 +237,41 @@ class TestStatesTableView(BaseTestCase):
         self.assertIn("user_count", queryset.query.annotations)
 
 
-class TestAjaxGetPermissionsView(BaseTestCase):
+class TestAjaxGetPermissionsView(NoSocketsTestCase):
     """
     Tests for the ajax_get_permissions view.
     """
+
+    def setUp(self) -> None:
+        """
+        Set up test users with and without the required permissions.
+
+        :return:
+        """
+
+        super().setUp()
+
+        self.user_with_permission = AuthUtils.create_member(username="Jean-Luc_Picard")
+
+        AuthUtils.add_main_character_2(
+            user=self.user_with_permission,
+            name="Jean-Luc Picard",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
+            alliance_id=3001,
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
+        )
+        self.user_with_permission = AuthUtils.add_permissions_to_user(
+            perms=[
+                AuthUtils.get_permission_by_name(
+                    perm="aa_permission_management.access_permission_management"
+                )
+            ],
+            user=self.user_with_permission,
+        )
 
     def test_returns_permissions_for_group(self):
         """
@@ -226,10 +366,41 @@ class TestAjaxGetPermissionsView(BaseTestCase):
             )
 
 
-class TestAjaxUpdatePermissionsView(BaseTestCase):
+class TestAjaxUpdatePermissionsView(NoSocketsTestCase):
     """
     Tests for the ajax_update_permissions view.
     """
+
+    def setUp(self) -> None:
+        """
+        Set up a test user with the necessary permissions for the tests.
+
+        :return:
+        """
+
+        super().setUp()
+
+        self.user_with_permission = AuthUtils.create_member(username="Jean-Luc_Picard")
+
+        AuthUtils.add_main_character_2(
+            user=self.user_with_permission,
+            name="Jean-Luc Picard",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
+            alliance_id=3001,
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
+        )
+        self.user_with_permission = AuthUtils.add_permissions_to_user(
+            perms=[
+                AuthUtils.get_permission_by_name(
+                    perm="aa_permission_management.access_permission_management"
+                )
+            ],
+            user=self.user_with_permission,
+        )
 
     def test_returns_success_when_updating_group_permissions(self):
         """

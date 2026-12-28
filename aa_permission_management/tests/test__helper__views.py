@@ -8,6 +8,7 @@ from unittest.mock import MagicMock, patch
 # Alliance Auth
 from allianceauth.authentication.models import Permission, State
 from allianceauth.groupmanagement.models import AuthGroup
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Permission Management
 from aa_permission_management.helper.views import (
@@ -18,10 +19,9 @@ from aa_permission_management.helper.views import (
     set_group_permissions,
     set_state_permissions,
 )
-from aa_permission_management.tests import BaseTestCase
 
 
-class TestGetGroupPermissions(BaseTestCase):
+class TestGetGroupPermissions(NoSocketsTestCase):
     """
     Test cases for get_group_permissions function.
     """
@@ -58,7 +58,7 @@ class TestGetGroupPermissions(BaseTestCase):
         self.assertEqual(str(context.exception), "Group does not exist")
 
 
-class TestSetGroupPermissions(BaseTestCase):
+class TestSetGroupPermissions(NoSocketsTestCase):
     """
     Test cases for set_group_permissions function.
     """
@@ -95,7 +95,7 @@ class TestSetGroupPermissions(BaseTestCase):
         self.assertEqual(str(context.exception), "Group does not exist")
 
 
-class TestGetStatePermissions(BaseTestCase):
+class TestGetStatePermissions(NoSocketsTestCase):
     """
     Test cases for get_state_permissions function.
     """
@@ -137,7 +137,7 @@ class TestGetStatePermissions(BaseTestCase):
         self.assertEqual(str(context.exception), "State does not exist")
 
 
-class TestSetStatePermissions(BaseTestCase):
+class TestSetStatePermissions(NoSocketsTestCase):
     """
     Test cases for set_state_permissions function.
     """
@@ -192,7 +192,7 @@ class TestSetStatePermissions(BaseTestCase):
         self.assertEqual(set(state.permissions.all()), set())
 
 
-class TestGetPermissionsToSet(BaseTestCase):
+class TestGetPermissionsToSet(NoSocketsTestCase):
     """
     Test cases for the internal _get_permissions_to_set helper.
     """
@@ -261,7 +261,7 @@ class TestGetPermissionsToSet(BaseTestCase):
         self.assertEqual(result, [])
 
 
-class TestGetAllPermissions(BaseTestCase):
+class TestGetAllPermissions(NoSocketsTestCase):
     """
     Test cases for get_all_permissions function.
     """

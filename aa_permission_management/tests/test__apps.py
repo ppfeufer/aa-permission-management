@@ -8,13 +8,15 @@ import importlib
 # Django
 from django.utils.text import format_lazy
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Permission Management
 from aa_permission_management import __title_translated__, __version__
 from aa_permission_management.apps import PermissionManagementConfig
-from aa_permission_management.tests import BaseTestCase
 
 
-class TestAppConfig(BaseTestCase):
+class TestAppConfig(NoSocketsTestCase):
     """
     Tests for the PermissionManagementConfig app configuration.
     """
