@@ -2,12 +2,14 @@
 Tests for the models in the aa_permission_management app.
 """
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Permission Management
 from aa_permission_management.models import General
-from aa_permission_management.tests import BaseTestCase
 
 
-class TestModelGeneral(BaseTestCase):
+class TestModelGeneral(NoSocketsTestCase):
     """
     Tests for the General model.
     """

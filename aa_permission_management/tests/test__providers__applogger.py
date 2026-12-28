@@ -5,13 +5,15 @@ Test cases for the permission management providers in the aa_permission_manageme
 # Standard Library
 import logging
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Permission Management
 from aa_permission_management import __title__
 from aa_permission_management.providers.applogger import AppLogger
-from aa_permission_management.tests import BaseTestCase
 
 
-class TestAppLogger(BaseTestCase):
+class TestAppLogger(NoSocketsTestCase):
     """
     Tests for the AppLogger provider.
     """
