@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_permission_management static %}
 
-{% sri_static 'aa_permission_management/libs/multi-select/0.9.12/js/jquery.multi-select.min.js' %}
+{% with multi_select_js='aa_permission_management/libs/multi-select/0.9.12/js/jquery.multi-select.min.js' %}
+    <script src="{% static multi_select_js %}"{% permission_management_sri multi_select_js %}></script>
+{% endwith %}

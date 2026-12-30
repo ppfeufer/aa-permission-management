@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_permission_management static %}
 
-{% sri_static 'aa_permission_management/js/aa-permission-management.min.js' %}
+{% with permission_management_js='aa_permission_management/js/aa-permission-management.min.js' %}
+    <script src="{% static permission_management_js %}"{% permission_management_sri permission_management_js %}></script>
+{% endwith %}
