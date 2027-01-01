@@ -1,5 +1,5 @@
-{% load aa_permission_management static %}
+{% load aa_sri static %}
 
 {% with permission_management_css='aa_permission_management/css/aa-permission-management.min.css' %}
-    <link rel="stylesheet" href="{% static permission_management_css %}"{% permission_management_sri permission_management_css %}>
+    <link rel="stylesheet" href="{% static permission_management_css %}"{% aa_sri permission_management_css %}>
 {% endwith %}
