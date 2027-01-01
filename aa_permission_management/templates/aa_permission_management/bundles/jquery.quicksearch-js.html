@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_sri static %}
 
-{% sri_static 'aa_permission_management/libs/jquery.quicksearch/2.4.0/jquery.quicksearch.min.js' %}
+{% with jquery_quicksearch_js='aa_permission_management/libs/jquery.quicksearch/2.4.0/jquery.quicksearch.min.js' %}
+    <script src="{% static jquery_quicksearch_js %}"{% aa_sri jquery_quicksearch_js %}></script>
+{% endwith %}

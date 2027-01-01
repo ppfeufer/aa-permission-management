@@ -17,7 +17,7 @@ from allianceauth.tests.auth_utils import AuthUtils
 from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Permission Management
-from aa_permission_management.tests import random_id
+from aa_permission_management.tests.fixtures.randomise import random_id
 from aa_permission_management.views import (
     GroupsTableView,
     StatesTableView,

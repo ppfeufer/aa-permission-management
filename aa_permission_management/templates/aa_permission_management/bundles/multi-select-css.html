@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_sri static %}
 
-{% sri_static 'aa_permission_management/libs/multi-select/0.9.12/css/multi-select.min.css' %}
+{% with multi_select_css='aa_permission_management/libs/multi-select/0.9.12/css/multi-select.min.css' %}
+    <link rel="stylesheet" href="{% static multi_select_css %}"{% aa_sri multi_select_css %}>
+{% endwith %}
